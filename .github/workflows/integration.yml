@@ -1,0 +1,145 @@
+name: Integration Tests
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Tests"]
+    types: [completed]
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  WAZUH_VERSION: "4.14.3"
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            requirements-dev.txt
+
+      - name: Install dependencies
+        run: pip install -e ".[api,dev]"
+
+      - name: Increase vm.max_map_count for Wazuh indexer
+        run: sudo sysctl -w vm.max_map_count=262144
+
+      - name: Generate certificates
+        working-directory: tests/integration
+        run: docker compose -f generate-certs.yml run --rm generator
+
+      - name: Fix certificate permissions
+        working-directory: tests/integration
+        run: |
+          sudo chown -R 1000:1000 config/wazuh_indexer_ssl_certs
+          sudo chmod -R 700 config/wazuh_indexer_ssl_certs
+
+      - name: Cache Docker images
+        id: docker-cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/docker-images
+          key: docker-wazuh-${{ env.WAZUH_VERSION }}
+
+      - name: Load cached Docker images
+        if: steps.docker-cache.outputs.cache-hit == 'true'
+        run: |
+          for img in /tmp/docker-images/*.tar; do
+            docker load -i "$img"
+          done
+
+      - name: Pull Docker images
+        if: steps.docker-cache.outputs.cache-hit != 'true'
+        working-directory: tests/integration
+        run: |
+          for i in 1 2 3; do
+            docker compose pull && break
+            echo "Pull attempt $i failed, retrying in 10s..."
+            sleep 10
+          done
+          mkdir -p /tmp/docker-images
+          docker save wazuh/wazuh-manager:${{ env.WAZUH_VERSION }} -o /tmp/docker-images/manager.tar
+          docker save wazuh/wazuh-indexer:${{ env.WAZUH_VERSION }} -o /tmp/docker-images/indexer.tar
+          docker save wazuh/wazuh-dashboard:${{ env.WAZUH_VERSION }} -o /tmp/docker-images/dashboard.tar
+
+      - name: Start Wazuh stack
+        working-directory: tests/integration
+        run: docker compose up -d
+
+      - name: Initialize Wazuh indexer security
+        working-directory: tests/integration
+        run: |
+          echo "Waiting for indexer to start..."
+          for i in $(seq 1 30); do
+            if docker compose exec -T wazuh.indexer bash -c \
+              'curl -k -s -u admin:SecretPassword https://localhost:9200/_cluster/health' 2>/dev/null | \
+              grep -qE '"status":"(green|yellow)"'; then
+              echo "Indexer is ready"
+              break
+            fi
+            echo "Attempt $i/30 - waiting 10s..."
+            sleep 10
+          done
+
+          echo "Running security init..."
+          docker compose exec -T wazuh.indexer bash -c \
+            '/usr/share/wazuh-indexer/bin/indexer-security-init.sh' || true
+
+      - name: Wait for Wazuh API readiness
+        working-directory: tests/integration
+        run: |
+          echo "Waiting for Wazuh API..."
+          for i in $(seq 1 30); do
+            if curl -k -s -o /dev/null -w '%{http_code}' \
+              -u 'wazuh-wui:MyS3cr37P450r.*-' \
+              'https://localhost:55000/security/user/authenticate' \
+              -X POST -H 'Content-Type: application/json' | grep -q '200'; then
+              echo "Wazuh API is ready"
+              exit 0
+            fi
+            echo "Attempt $i/30 - waiting 10s..."
+            sleep 10
+          done
+          echo "Wazuh API did not become ready"
+          exit 1
+
+      - name: Run integration tests
+        run: python -m pytest tests/integration/ -m integration -v --tb=long --ignore=tests/integration/config
+
+      - name: Dump container logs on failure
+        if: failure()
+        working-directory: tests/integration
+        run: |
+          echo "=== wazuh.manager ==="
+          docker compose logs wazuh.manager --tail=100
+          echo ""
+          echo "=== wazuh.indexer ==="
+          docker compose logs wazuh.indexer --tail=100
+          echo ""
+          echo "=== wazuh.dashboard ==="
+          docker compose logs wazuh.dashboard --tail=100
+
+      - name: Cleanup
+        if: always()
+        working-directory: tests/integration
+        run: docker compose down -v

@@ -1,0 +1,55 @@
+repos:
+  - repo: local
+    hooks:
+      - id: black-working
+        name: "Black formatting (working files only)"
+        entry: black
+        language: system
+        args: ["--line-length=100"]
+        files: '\.py$'
+      - id: isort-working
+        name: "Import sorting (working files only)"
+        entry: isort
+        language: system
+        args: ["--profile", "black", "--line-length=100"]
+        files: '\.py$'
+
+  - repo: https://github.com/pycqa/flake8
+    rev: 7.3.0
+    hooks:
+      - id: flake8
+        args: ["--max-line-length=100", "--extend-ignore=E203,W503,E402,E501"]
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ['--maxkb=10000']
+      - id: mixed-line-ending
+      - id: check-case-conflict
+      - id: check-ast
+      - id: check-builtin-literals
+      - id: debug-statements
+
+  - repo: local
+    hooks:
+      - id: bandit-package
+        name: "Security check (package)"
+        entry: bandit
+        language: system
+        args: ["-r", "wazuh_decoder_linter/", "--skip", "B105,B107,B311,B615"]
+        files: '^wazuh_decoder_linter/.*\.py$'
+        pass_filenames: false
+
+      - id: mypy-package
+        name: "Type check (package)"
+        entry: mypy
+        language: system
+        args: ["wazuh_decoder_linter/"]
+        files: '^wazuh_decoder_linter/.*\.py$'
+        pass_filenames: false

@@ -1,0 +1,7 @@
+tests:
+  - event: "Oct 15 21:07:00 myhost sshd[1234]: Failed password for root from 192.168.1.1 port 22 ssh2"
+    decoder: sshd
+    description: "SSH failed password"
+  - event: "192.168.1.1 - - [15/Oct/2024:21:07:00 +0000] \"GET /index.html HTTP/1.1\" 200 1234"
+    decoder: web-accesslog
+    description: "Apache access log"

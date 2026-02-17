@@ -1,0 +1,13 @@
+<!--
+  Custom decoder example.
+  Reference: https://documentation.wazuh.com/current/user-manual/ruleset/decoders/custom.html
+-->
+
+<decoder name="example">
+  <program_name>^example</program_name>
+</decoder>
+
+<decoder name="example">
+  <parent>example</parent>
+  <regex>User '(\w+)' logged from '(\d+.\d+.\d+.\d+)'</regex>
+</decoder>

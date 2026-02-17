@@ -1,0 +1,496 @@
+tests:
+- actual_decoder: wazuh
+  decoder: wazuh
+  description: '[0005-wazuh_decoders.xml] Wazuh internal agent buffer'
+  event: 'wazuh: Agent buffer: ''000'': Used: 0.00%.'
+- actual_decoder: json
+  decoder: json
+  description: '[0006-json_decoders.xml] Generic JSON event'
+  event: '{"action":"login","user":"admin","status":"success","srcip":"10.0.0.1"}'
+- actual_decoder: wazuh-api-info
+  decoder: wazuh-api-info
+  description: '[0007-wazuh-api_decoders.xml] Wazuh API info log'
+  event: '2024/01/15 10:00:00 INFO: agent start Agent ''001'' connected successfully'
+- actual_decoder: ar_log
+  decoder: ar_log
+  description: '[0010-active-response_decoders.xml] Active response firewall drop'
+  event: Mon Jan 15 10:00:00 myhost 1234 /var/ossec/active-response/bin/firewall-drop.sh add - 192.168.1.100 1707000000.1234 5710
+- actual_decoder: aix-ipsec
+  decoder: aix-ipsec
+  description: '[0015-aix-ipsec_decoders.xml] AIX IPSec IKE phase 1'
+  event: 'Oct 15 10:00:00 myhost ipsec_logd: IKE daemon: Phase 1 SA established from 192.168.1.1'
+- actual_decoder: apache-errorlog
+  decoder: apache-errorlog
+  description: '[0025-apache_decoders.xml] Apache error log (2.4 format)'
+  event: '[Wed Oct 15 21:07:00.123456 2024] [core:error] [pid 1234] [client 192.168.1.1:54321] AH00124: Request exceeded the limit'
+- actual_decoder: apache-errorlog
+  decoder: apache-errorlog
+  description: '[0025-apache_decoders.xml] Apache error log (2.2 format)'
+  event: '[error] [client 192.168.1.1] File does not exist: /var/www/html/missing'
+- actual_decoder: arpwatch
+  decoder: arpwatch
+  description: '[0030-arpwatch_decoders.xml] Arpwatch new station'
+  event: 'Oct 15 10:00:00 myhost arpwatch: new station 10.0.0.50 00:11:22:33:44:55 eth0'
+- actual_decoder: asterisk
+  decoder: asterisk
+  description: '[0035-asterisk_decoders.xml] Asterisk SIP registration failed'
+  event: 'Oct 15 10:00:00 myhost asterisk[1234]: NOTICE[1234]: chan_sip.c:1234 handle_request_register: Registration from ''<sip:100@10.0.0.1>'' failed'
+- actual_decoder: auditd
+  decoder: auditd
+  description: '[0040-auditd_decoders.xml] Auditd USER_AUTH'
+  event: 'type=USER_AUTH msg=audit(1707000000.123:456): pid=1234 uid=0 auid=1000 ses=1 msg=''op=PAM:authentication grantors=pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=/dev/pts/0
+    res=success'''
+- actual_decoder: barracuda-svf-email
+  decoder: barracuda-svf-email
+  description: '[0045-barracuda_decoders.xml] Barracuda inbound pass'
+  event: 'Oct 15 10:00:00 myhost inbound/pass1[1234]: RECV 192.168.1.1 user@example.com 250 OK'
+- actual_decoder: checkpoint-syslog
+  decoder: checkpoint-syslog
+  description: '[0050-checkpoint_decoders.xml] Check Point syslog'
+  event: 'Oct 15 10:00:00 myhost Checkpoint[1234]: 192.168.1.1 10:00:00 drop eth0 rule 1; src: 192.168.1.100; dst: 10.0.0.50; proto: tcp;'
+- actual_decoder: checkpoint-smart1
+  decoder: checkpoint-smart1
+  description: '[0051-checkpoint-smart1_decoders.xml] Check Point SmartDefense RFC5424'
+  event: '1 2024-01-15T10:00:00Z myhost SmartDefense 1234 - [meta key=val] Attack: SYN Attack from 192.168.1.100'
+- actual_decoder: cimserver
+  decoder: cimserver
+  description: '[0055-cimserver_decoders.xml] CIM Server auth failure'
+  event: 'Oct 15 10:00:00 myhost cimserver[1234]: PGS12345: Authentication failed for user admin'
+- actual_decoder: cisco-estreamer
+  decoder: cisco-estreamer
+  description: '[0060-cisco-estreamer_decoders.xml] Cisco eStreamer alert'
+  event: 'Oct 15 10:00:00 myhost : AlertPriority 3 SourceIp 192.168.1.1 DestinationIP 10.0.0.1 SigId 2003 Classification attack'
+- actual_decoder: cisco-ios
+  decoder: cisco-ios
+  description: '[0062-cisco-ftd_decoders.xml] Cisco FTD connection built'
+  event: 'Oct 15 10:00:00 ftd : %FTD-6-302013: Built outbound TCP connection 12345 for outside:192.168.1.1/80 (192.168.1.1/80) to inside:10.0.0.1/54321 (10.0.0.1/54321)'
+- actual_decoder: pix
+  decoder: pix
+  description: '[0063-pix_decoders.xml] Cisco PIX connection built'
+  event: 'Oct 15 10:00:00 firewall %PIX-6-302013: Built outbound TCP connection for faddr 192.168.1.1/80 gaddr 10.0.0.1/54321 laddr 10.0.0.2/54322'
+- actual_decoder: cisco-asa
+  decoder: cisco-asa
+  description: '[0064-cisco-asa_decoders.xml] Cisco ASA connection built'
+  event: 'Oct 15 10:00:00 firewall %ASA-6-302013: Built outbound TCP connection 12345 for outside:192.168.1.1/80 to inside:10.0.0.1/54321'
+- actual_decoder: cisco-ios
+  decoder: cisco-ios
+  description: '[0065-cisco-ios_decoders.xml] Cisco IOS config change'
+  event: 'Oct 15 10:00:00 router 1234: %SYS-5-CONFIG_I: Configured from console by admin on vty0 (192.168.1.1)'
+- actual_decoder: pix
+  decoder: pix
+  description: '[0070-cisco-vpn_decoders.xml] Cisco VPN assigned IP'
+  event: 'Oct 15 10:00:00 vpn %PIX-6-713228: Group = VPN_Users, Username = admin, IP = 192.168.1.1, Assigned private IP address 10.0.0.50 to remote user'
+- actual_decoder: clamd
+  decoder: clamd
+  description: '[0075-clamav_decoders.xml] ClamAV virus found'
+  event: 'Oct 15 10:00:00 myhost clamd[1234]: /tmp/test.txt: Eicar-Test-Signature FOUND'
+- actual_decoder: courier
+  decoder: courier
+  description: '[0080-courier_decoders.xml] Courier POP3 login'
+  event: 'Oct 15 10:00:00 myhost pop3d[1234]: LOGIN, user=admin, ip=[192.168.1.1], port=[54321]'
+- actual_decoder: dovecot
+  decoder: dovecot
+  description: '[0085-dovecot_decoders.xml] Dovecot IMAP login'
+  event: 'Oct 15 10:00:00 myhost dovecot: imap-login: Login: user=<admin>, method=PLAIN, rip=192.168.1.1, lip=10.0.0.1, mpid=1234'
+- actual_decoder: dragon-nids
+  decoder: dragon-nids
+  description: '[0090-dragon-nids_decoders.xml] Dragon NIDS alert'
+  event: 2024-01-15 10:00:00|ALERT|SYN_FLOOD|192.168.1.1|10.0.0.1|54321|80|6
+- actual_decoder: dropbear
+  decoder: dropbear
+  description: '[0095-dropbear_decoders.xml] Dropbear login attempt'
+  event: 'Oct 15 10:00:00 myhost dropbear[1234]: Login attempt for nonexistent user from 192.168.1.1:54321'
+- actual_decoder: fortigate-firewall-v5
+  decoder: fortigate-firewall-v5
+  description: '[0100-fortigate_decoders.xml] FortiGate traffic forward accept'
+  event: date=2024-01-15 time=10:00:00 devname="FG100" devid="FG100E1234567890" logid="0000000013" type="traffic" subtype="forward" level="notice" vd="root" srcip=192.168.1.100 dstip=10.0.0.50 action="accept"
+- actual_decoder: fortiddos-like
+  decoder: fortiddos-like
+  description: '[0101-fortiddos_decoders.xml] FortiDDoS attack log'
+  event: device_id=FDDS100 date=2024-01-15 time=10:00:00 log_id=1 type=ddos attack_name=syn_flood src=192.168.1.1
+- actual_decoder: fortimail-like
+  decoder: fortimail-like
+  description: '[0102-fortimail_decoders.xml] FortiMail event log'
+  event: date=2024-01-15 time=10:00:00 device_id=FE100 log_id=0300000001 type=event subtype=system level=information msg="System startup"
+- actual_decoder: fortiauth
+  decoder: fortiauth
+  description: '[0103-fortiauth_decoders.xml] FortiAuth login event'
+  event: 'Oct 15 10:00:00 myhost db[1234]: User admin logged in successfully from 192.168.1.1'
+- actual_decoder: freeipa
+  decoder: freeipa
+  description: '[0105-freeipa_decoders.xml] FreeIPA user authentication'
+  event: 'Oct 15 10:00:00 ipa.example.com ipa[1234]: user admin authenticated from 192.168.1.1'
+- actual_decoder: ftpd
+  decoder: ftpd
+  description: '[0110-ftpd_decoders.xml] FTP daemon connection'
+  event: 'Oct 15 10:00:00 myhost ftpd[1234]: connection from 192.168.1.1 at Wed Oct 15 10:00:00 2024'
+- actual_decoder: horde_imp
+  decoder: horde_imp
+  description: '[0120-horde_decoders.xml] Horde IMP login'
+  event: '[Jan15] [imp] Login success for admin [192.168.1.1] to horde'
+- actual_decoder: hp_5500
+  decoder: hp_5500
+  description: '[0125-hp_decoders.xml] HP 5500 chassis event'
+  event: '%%10 CPU fan failure detected on slot 1'
+- actual_decoder: imapd
+  decoder: imapd
+  description: '[0130-imapd_decoders.xml] IMAP daemon login'
+  event: 'Oct 15 10:00:00 myhost imapd[1234]: Login user=admin host=192.168.1.1 [192.168.1.1]'
+- actual_decoder: imperva
+  decoder: imperva
+  description: '[0135-imperva_decoders.xml] Imperva WAF alert'
+  event: 'Oct 15 10:00:00 myhost Imperva[1234]: CEF:0|Imperva|SecureSphere|13.0|Alert|SQL Injection|8|src=192.168.1.1 dst=10.0.0.1'
+- actual_decoder: kernel
+  decoder: kernel
+  description: '[0140-kernel_decoders.xml] Kernel iptables log'
+  event: 'Oct 15 10:00:00 myhost kernel: [12345.678901] iptables: IN=eth0 OUT= MAC=00:11:22:33:44:55:66:77:88:99:aa:bb:08:00 SRC=192.168.1.1 DST=10.0.0.1 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=12345 DF PROTO=TCP
+    SPT=54321 DPT=80 WINDOW=65535 RES=0x00 SYN URGP=0'
+- actual_decoder: mailscanner
+  decoder: mailscanner
+  description: '[0145-mailscanner_decoders.xml] MailScanner new batch'
+  event: 'Oct 15 10:00:00 myhost MailScanner[1234]: New Batch: Scanning 10 messages'
+- actual_decoder: mysql_log
+  decoder: mysql_log
+  description: '[0150-mysql_decoders.xml] MySQL access denied'
+  event: 'MySQL log: Access denied for user ''root''@''192.168.1.1'' (using password: YES)'
+- actual_decoder: named
+  decoder: named
+  description: '[0155-named_decoders.xml] BIND named query'
+  event: 'Oct 15 10:00:00 myhost named[1234]: client @0x12345678 192.168.1.1#54321 (example.com): query: example.com IN A + (10.0.0.1)'
+- actual_decoder: netscaler
+  decoder: netscaler
+  description: '[0160-netscaler_decoders.xml] NetScaler TCP connection'
+  event: '10/15/2024: 10:00:00 GMT ns1 0-PPE-0 : default TCP CONN_TERMINATE 12345 0 : Source 192.168.1.1:54321 - Vserver 10.0.0.1:80'
+- actual_decoder: netscreenfw
+  decoder: netscreenfw
+  description: '[0165-netscreen_decoders.xml] NetScreen firewall log'
+  event: 'Oct 15 10:00:00 ns204 ns204: NetScreen device_id=ns204 [Root]system-notification-00257(traffic): start_time="2024-01-15 10:00:00" duration=0 policy_id=1 service=http proto=6 src zone=Trust dst
+    zone=Untrust action=Permit sent=120 rcvd=60 src=192.168.1.1 dst=10.0.0.1 src_port=54321 dst_port=80'
+- actual_decoder: web-accesslog
+  decoder: web-accesslog
+  description: '[0170-nginx_decoders.xml] Nginx access log'
+  event: 192.168.1.1 - admin [15/Oct/2024:10:00:00 +0000] "GET /index.html HTTP/1.1" 200 1234 "-" "Mozilla/5.0"
+- actual_decoder: ntpd
+  decoder: ntpd
+  description: '[0175-ntpd_decoders.xml] NTPd listen'
+  event: 'Oct 15 10:00:00 myhost ntpd[1234]: Listen normally on 0 lo 127.0.0.1 UDP 123'
+- actual_decoder: bsd_kernel
+  decoder: bsd_kernel
+  description: '[0180-openbsd_decoders.xml] OpenBSD kernel message'
+  event: 'Oct 15 10:00:00 myhost /bsd: ahc0: target 0 synchronous at 80.0MHz, offset 15'
+- actual_decoder: openldap
+  decoder: openldap
+  description: '[0185-openldap_decoders.xml] OpenLDAP slapd accept'
+  event: 'Oct 15 10:00:00 myhost slapd[1234]: conn=1234 fd=12 ACCEPT from IP=192.168.1.1:54321 (IP=0.0.0.0:389)'
+- actual_decoder: openvpn
+  decoder: openvpn
+  description: '[0190-openvpn_decoders.xml] OpenVPN TLS initial'
+  event: 'Oct 15 10:00:00 myhost openvpn[1234]: 192.168.1.1:54321 TLS: Initial packet from [AF_INET]192.168.1.1:54321'
+- actual_decoder: oscap
+  decoder: oscap
+  description: '[0195-oscap_decoders.xml] OpenSCAP XCCDF result'
+  event: 'Oct 15 10:00:00 myhost oscap: xccdf-result:rule:xccdf_org.ssgproject.content_rule_no_empty_passwords:pass'
+- actual_decoder: ossec-alert
+  decoder: ossec-alert
+  description: '[0200-ossec_decoders.xml] OSSEC agent started'
+  event: 'Oct 15 10:00:00 myhost ossec: Agent started: ''agent1->192.168.1.1'''
+- actual_decoder: pam
+  decoder: pam
+  description: '[0205-pam_decoders.xml] PAM authentication failure'
+  event: 'Oct 15 10:00:00 myhost sshd(pam_unix)[1234]: authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.1.1 user=root'
+- actual_decoder: portsentry
+  decoder: portsentry
+  description: '[0215-portsentry_decoders.xml] Portsentry attack alert'
+  event: 'Oct 15 10:00:00 myhost portsentry[1234]: attackalert: Connect from host: 192.168.1.1/192.168.1.1 to TCP port: 111'
+- actual_decoder: postfix
+  decoder: postfix
+  description: '[0220-postfix_decoders.xml] Postfix SMTP connect'
+  event: 'Oct 15 10:00:00 myhost postfix/smtpd[1234]: connect from unknown[192.168.1.1]'
+- actual_decoder: windows-date-format
+  decoder: windows-date-format
+  description: '[0225-postgresql_decoders.xml] PostgreSQL connection received'
+  event: '2024-01-15 10:00:00 UTC LOG:  connection received: host=192.168.1.1 port=54321'
+- actual_decoder: proftpd
+  decoder: proftpd
+  description: '[0230-proftpd_decoders.xml] ProFTPD login'
+  event: 'Oct 15 10:00:00 myhost proftpd[1234]: myhost (192.168.1.1[192.168.1.1]) - USER admin: Login successful.'
+- actual_decoder: puppet-agent
+  decoder: puppet-agent
+  description: '[0235-puppet_decoders.xml] Puppet agent catalog run'
+  event: 'Oct 15 10:00:00 myhost puppet-agent[1234]: Finished catalog run in 12.34 seconds'
+- actual_decoder: pure-ftpd
+  decoder: pure-ftpd
+  description: '[0240-pure-ftpd_decoders.xml] Pure-FTPd new connection'
+  event: 'Oct 15 10:00:00 myhost pure-ftpd: (?@192.168.1.1) [INFO] New connection from 192.168.1.1'
+- actual_decoder: racoon
+  decoder: racoon
+  description: '[0245-racoon_decoders.xml] Racoon IKE phase 1'
+  event: '2024-01-15 10:00:00: INFO: respond to IKE Phase 1 from 192.168.1.1[500]'
+- actual_decoder: redis
+  decoder: redis
+  description: '[0250-redis_decoders.xml] Redis server warning'
+  event: '1234:M 15 Oct 10:00:00.000 # WARNING: Memory overcommit must be enabled'
+- actual_decoder: roundcube
+  decoder: roundcube
+  description: '[0255-roundcube_decoders.xml] Roundcube IMAP login'
+  event: 'Oct 15 10:00:00 myhost roundcube: <abcdef12> IMAP Login: user admin from 192.168.1.1'
+- actual_decoder: rsa-auth-manager
+  decoder: rsa-auth-manager
+  description: '[0260-rsa-auth-manager_decoders.xml] RSA Auth Manager admin login'
+  event: 'Oct 15 10:00:00 myhost rsa: audit.runtime.com.rsa ADMIN user admin logged in from 192.168.1.1'
+- actual_decoder: rshd
+  decoder: rshd
+  description: '[0265-rshd_decoders.xml] RSH daemon connection'
+  event: 'Oct 15 10:00:00 myhost rshd[1234]: Connection from 192.168.1.1 on illegal port'
+- actual_decoder: pam
+  decoder: pam
+  description: '[0270-samba_decoders.xml] Samba session opened'
+  event: 'Oct 15 10:00:00 myhost smbd[1234]: pam_unix(samba:session): session opened for user admin by (uid=0)'
+- actual_decoder: sendmail-reject
+  decoder: sendmail-reject
+  description: '[0275-sendmail_decoders.xml] Sendmail from'
+  event: 'Oct 15 10:00:00 myhost sendmail[1234]: t0FABcD012345: from=<user@example.com>, size=1234, class=0, nrcpts=1, msgid=<abc@example.com>, relay=user@example.com'
+- actual_decoder: serv-u
+  decoder: serv-u
+  description: '[0280-serv-u_decoders.xml] Serv-U FTP login'
+  event: '[01] Fri 15Oct24 10:00:00 - (000001) User admin logged into /home/admin'
+- actual_decoder: snort
+  decoder: snort
+  description: '[0285-snort_decoders.xml] Snort alert'
+  event: '[**] [1:2003:3] ET POLICY SSH banner [**] [Classification: Potential Corporate Privacy Violation] [Priority: 1] 10/15-10:00:00.123456 192.168.1.1:54321 -> 10.0.0.1:22 TCP TTL:64 TOS:0x0 ID:12345
+    IpLen:20 DgmLen:60'
+- actual_decoder: su
+  description: '[0290-solaris_decoders.xml] Solaris su succeeded'
+  event: 'Oct 15 10:00:00 myhost su: ''su root'' succeeded for admin on /dev/pts/0'
+- actual_decoder: sonicwall
+  decoder: sonicwall
+  description: '[0295-sonicwall_decoders.xml] SonicWall connection opened'
+  event: id=firewall sn=C0EAE12345 time="2024-01-15 10:00:00" fw=10.0.0.1 pri=6 c=262144 m=98 msg="Connection Opened" srcMac=00:11:22:33:44:55 dstMac=66:77:88:99:aa:bb n=12345 src=192.168.1.1:54321:X0 dst=10.0.0.50:80:X1
+    proto=tcp/http
+- actual_decoder: sophos
+  decoder: sophos
+  description: '[0300-sophos_decoders.xml] Sophos AV scan completed'
+  event: "20240115 100000\tScan 'Full Scan' completed on '\\\\SERVER1\\C$'"
+- actual_decoder: squid-accesslog
+  decoder: squid-accesslog
+  description: '[0305-squid_decoders.xml] Squid access log'
+  event: 1707000000.000      1 192.168.1.1 TCP_MISS/200 1234 GET http://example.com/ - DIRECT/93.184.216.34 text/html
+- actual_decoder: sshd
+  decoder: sshd
+  description: '[0310-ssh_decoders.xml] SSH failed password'
+  event: 'Oct 15 10:00:00 myhost sshd[1234]: Failed password for root from 192.168.1.1 port 22 ssh2'
+- actual_decoder: sshd
+  decoder: sshd
+  description: '[0310-ssh_decoders.xml] SSH accepted publickey'
+  event: 'Oct 15 10:00:00 myhost sshd[1234]: Accepted publickey for admin from 192.168.1.1 port 22 ssh2'
+- actual_decoder: su
+  decoder: su
+  description: '[0315-su_decoders.xml] su successful'
+  event: 'Oct 15 10:00:00 myhost su[1234]: Successful su for root by admin'
+- actual_decoder: sudo
+  decoder: sudo
+  description: '[0320-sudo_decoders.xml] Sudo command execution'
+  event: 'Oct 15 10:00:00 myhost sudo:    admin : TTY=pts/0 ; PWD=/home/admin ; USER=root ; COMMAND=/bin/ls'
+- actual_decoder: suhosin
+  decoder: suhosin
+  description: '[0325-suhosin_decoders.xml] Suhosin alert'
+  event: 'Oct 15 10:00:00 myhost suhosin[1234]: ALERT - tried to register forbidden variable ''GLOBALS'' (attacker ''192.168.1.1'', file ''/var/www/index.php'')'
+- actual_decoder: symantec-av
+  decoder: symantec-av
+  description: '[0330-symantec_decoders.xml] Symantec AV event'
+  event: 'SymantecSrvA,IP Address: 192.168.1.1,Computer name: WORKSTATION1,Risk name: EICAR Test String,Action taken: Cleaned'
+- actual_decoder: telnetd
+  decoder: telnetd
+  description: '[0335-telnet_decoders.xml] Telnet daemon connect'
+  event: 'Oct 15 10:00:00 myhost telnetd[1234]: connect from 192.168.1.1'
+- actual_decoder: trend-osce
+  decoder: trend-osce
+  description: '[0340-trend-osce_decoders.xml] Trend Micro OSCE virus found'
+  event: 20240115<;>3<;>Virus/Malware<;>EICAR_TEST<;>192.168.1.1<;>C:\test.exe<;>Cleaned<;>Real-time Scan
+- actual_decoder: unbound
+  decoder: unbound
+  description: '[0345-unbound_decoders.xml] Unbound DNS query'
+  event: 'Oct 15 10:00:00 myhost unbound[1234]: [1234:0] info: 192.168.1.1 example.com. A IN'
+- actual_decoder: groupadd
+  decoder: groupadd
+  description: '[0350-unix_decoders.xml] Unix groupadd'
+  event: 'Oct 15 10:00:00 myhost groupadd[1234]: new group: name=testgroup, GID=1001'
+- actual_decoder: useradd
+  decoder: useradd
+  description: '[0350-unix_decoders.xml] Unix useradd'
+  event: 'Oct 15 10:00:00 myhost useradd[1234]: new user: name=testuser, UID=1001, GID=1001, home=/home/testuser, shell=/bin/bash'
+- actual_decoder: vm-pop3d
+  decoder: vm-pop3d
+  description: '[0355-vm-pop3_decoders.xml] vm-pop3d auth'
+  event: 'Oct 15 10:00:00 myhost vm-pop3d[1234]: User ''admin'' authenticated successfully'
+- actual_decoder: vmware-syslog
+  decoder: vmware-syslog
+  description: '[0360-vmware_decoders.xml] VMware syslog event'
+  event: 'Oct 15 10:00:00 myhost vmware[1234]: Accepted a new connection from 192.168.1.1'
+- actual_decoder: vpopmail
+  decoder: vpopmail
+  description: '[0365-vpopmail_decoders.xml] vpopmail login success'
+  event: 'Oct 15 10:00:00 myhost vpopmail[1234]: vchkpw: login success admin@example.com:192.168.1.1'
+- actual_decoder: vsftpd
+  decoder: vsftpd
+  description: '[0370-vsftpd_decoders.xml] vsftpd connect'
+  event: 'Mon Jan  1 10:00:00 2024 [pid 1234] CONNECT: Client "192.168.1.1"'
+- actual_decoder: web-accesslog
+  decoder: web-accesslog
+  description: '[0375-web-accesslog_decoders.xml] Web access log (combined)'
+  event: 192.168.1.1 - - [15/Oct/2024:10:00:00 +0000] "GET /index.html HTTP/1.1" 200 1234
+- actual_decoder: huawei-usg
+  decoder: huawei-usg
+  description: '[0377-huawei-usg_decoders.xml] Huawei USG login failed'
+  event: '%%01SEC/4/LOGINFAILED(l): Failed to log in. (Ip=192.168.1.1, VpnName=, User=admin, AuthenticationMode=local, FailReason=Wrong password)'
+- actual_decoder: windows-date-format
+  decoder: windows-date-format
+  description: '[0378-mariadb_decoders.xml] MariaDB access denied'
+  event: '2024-01-15 10:00:00 0 [Warning] Access denied for user ''root''@''192.168.1.1'' (using password: YES)'
+- actual_decoder: dpkg-decoder
+  decoder: dpkg-decoder
+  description: '[0379-dpkg_decoders.xml] dpkg status installed'
+  event: 2024-01-15 10:00:00 status installed linux-image-5.15.0:amd64 5.15.0-1
+- actual_decoder: windows-date-format
+  decoder: windows-date-format
+  description: '[0380-windows_decoders.xml] Windows Security event 4624'
+  event: '2024-01-15 10:00:00 WinEvtLog: Security: AUDIT_SUCCESS(4624): Microsoft-Windows-Security-Auditing: SYSTEM: NT AUTHORITY: myhost: An account was successfully logged on.'
+- actual_decoder: web-accesslog
+  decoder: web-accesslog
+  description: '[0385-wordpress_decoders.xml] WordPress login POST via web-accesslog'
+  event: 192.168.1.1 - - [15/Oct/2024:10:00:00 +0000] "POST /wp-login.php HTTP/1.1" 200 1234
+- actual_decoder: zeus
+  decoder: zeus
+  description: '[0390-zeus_decoders.xml] Zeus web server'
+  event: '[15/Oct/2024:10:00:00 +0000] 192.168.1.1 GET /admin/index.html 200 1234'
+- actual_decoder: sqlserver
+  decoder: sqlserver
+  description: '[0395-sqlserver_decoders.xml] SQL Server login succeeded'
+  event: '2024-01-15 10:00:00.00 spid51  Logon Login succeeded for user ''sa''. [CLIENT: 192.168.1.1]'
+- actual_decoder: identity_guard
+  decoder: identity_guard
+  description: '[0400-identity_guard_decoders.xml] Identity Guard audit event'
+  event: Something [IG Audit Writer] AUD6001 user=admin from 192.168.1.1
+- actual_decoder: json
+  decoder: json
+  description: '[0405-mongodb_decoders.xml] MongoDB JSON auth log'
+  event: '{"t":{"$date":"2024-01-15T10:00:00.000+00:00"},"s":"I","c":"ACCESS","id":20249,"ctx":"conn1","msg":"Authentication failed","attr":{"mechanism":"SCRAM-SHA-256","principalName":"admin","authenticationDatabase":"admin","client":"192.168.1.1:54321","result":"AuthenticationFailed:
+    SCRAM authentication failed, storedKey mismatch"}}'
+- actual_decoder: docker
+  decoder: docker
+  description: '[0410-docker_decoders.xml] Docker container started'
+  event: 'Oct 15 10:00:00 myhost dockerd[1234]: time="2024-01-15T10:00:00.000000000Z" level=info msg="Container started" name=mycontainer id=abc123'
+- actual_decoder: jenkins
+  decoder: jenkins
+  description: '[0415-jenkins_decoders.xml] Jenkins user creation'
+  event: Jan 15, 2024 10:00:00 AM hudson.model.User getOrCreateById INFO Creating user admin
+- actual_decoder: windows-date-format
+  decoder: windows-date-format
+  description: '[0420-vshell_decoders.xml] vShell SSH2 user connected'
+  event: 2024-01-15 10:00:00 VShellSSH2 dbg User admin connected from 192.168.1.1 port 22
+- actual_decoder: qualysguard
+  decoder: qualysguard
+  description: '[0425-qualysguard_decoders.xml] QualysGuard scan'
+  event: '"123456,""SCAN"",""01/15/2024 (Overdue)"",""192.168.1.1""'
+- actual_decoder: cylance_events
+  decoder: cylance_events
+  description: '[0430-cylance_decoders.xml] Cylance threat quarantined'
+  event: "EventName\tabcdefghijklmnopqrstuvwxyz012345\tDeviceName\t1/15/2024 10:00\tThreat: malware.exe quarantined"
+- actual_decoder: json
+  decoder: json
+  description: '[0435-owncloud_decoders.xml] ownCloud JSON login event'
+  event: '{"reqId":"abc123","level":2,"time":"2024-01-15T10:00:00+00:00","remoteAddr":"192.168.1.1","user":"admin","app":"files","method":"GET","url":"/index.php/apps/files/","message":"Login successful"}'
+- actual_decoder: pvedaemon
+  decoder: pvedaemon
+  description: '[0440-proxmox-ve_decoders.xml] Proxmox VE auth success'
+  event: 'Oct 15 10:00:00 proxmox pvedaemon[1234]: successful auth for user ''root@pam'''
+- actual_decoder: windows-date-format
+  decoder: windows-date-format
+  description: '[0445-exim_decoders.xml] Exim relay rejected'
+  event: '2024-01-15 10:00:00 myhost exim[1234]: H=mail.example.com [192.168.1.1] F=<user@example.com> rejected RCPT <admin@example.com>: relay not permitted'
+- actual_decoder: openvassd
+  decoder: openvassd
+  description: '[0450-openvas_decoders.xml] OpenVAS scan finished'
+  event: 'Oct 15 10:00:00 myhost openvassd[1234]: Finished testing 192.168.1.1. Time: 120s'
+- actual_decoder: pf
+  decoder: pf
+  description: '[0455-pfsense_decoders.xml] pfSense filterlog'
+  event: 'Oct 15 10:00:00 myhost filterlog[1234]: 5,,,1000000103,igb0,match,block,in,4,0x0,,64,12345,0,DF,6,tcp,60,192.168.1.1,10.0.0.1,54321,80,0,S,1234567890,,65535,,mss'
+- actual_decoder: kes_parent
+  decoder: kes_parent
+  description: '[0460-kaspersky_decoders.xml] Kaspersky Endpoint Security event'
+  event: 'Oct 15 10:00:00 myhost kes[1234]: Event: GNRL_EV_OBJECT_CURED, Object: /tmp/eicar.com, Result: Cured'
+- actual_decoder: json
+  decoder: json
+  description: '[0465-azure_decoders.xml] Azure activity JSON log'
+  event: '{"time":"2024-01-15T10:00:00.0000000Z","resourceId":"/SUBSCRIPTIONS/abc123/RESOURCEGROUPS/rg1","operationName":"MICROSOFT.COMPUTE/VIRTUALMACHINES/WRITE","category":"Administrative","resultType":"Success","callerIpAddress":"192.168.1.1"}'
+- actual_decoder: paps
+  decoder: paps
+  description: '[0470-panda-paps_decoders.xml] Panda PAPS LEEF event'
+  event: LEEF:1.0|Panda Security|paps|1.0|100|src=192.168.1.1 dst=10.0.0.1 cat=malware
+- actual_decoder: perdition
+  decoder: perdition
+  description: '[0480-perdition_decoders.xml] Perdition proxy connect'
+  event: 'Oct 15 10:00:00 myhost perdition[1234]: Connect: 192.168.1.1->10.0.0.1 user=admin server=mail.example.com port=993'
+- actual_decoder: json
+  decoder: json
+  description: '[0485-nextcloud_decoders.xml] Nextcloud JSON audit log'
+  event: '{"reqId":"abc123","level":2,"time":"2024-01-15T10:00:00+00:00","remoteAddr":"192.168.1.1","user":"admin","app":"admin_audit","method":"GET","url":"/index.php","message":"Login successful"}'
+- actual_decoder: junos-ids
+  decoder: junos-ids
+  description: '[0490-junos_decoders.xml] Junos IDS attack event'
+  event: 'Oct 15 10:00:00 router1 junos-ids[1234]: IDP_ATTACK_LOG_EVENT: Attack detected from 192.168.1.1 to 10.0.0.1'
+- actual_decoder: FreePBX
+  decoder: FreePBX
+  description: '[0495-freepbs_decoders.xml] FreePBX Asterisk log'
+  event: '[2024-01-15 10:00:00] asterisk 1.8.0 built by nobody@localhost or something'
+- actual_decoder: paloalto
+  decoder: paloalto
+  description: '[0505-paloalto_decoders.xml] Palo Alto traffic log'
+  event: 1,2024/01/15 10:00:00,001234567890,TRAFFIC,end,2560,2024/01/15 10:00:00,192.168.1.1,10.0.0.1,0.0.0.0,0.0.0.0,Allow_All,admin,,web-browsing,vsys1,trust,untrust,ethernet1/1,ethernet1/2,default,2024/01/15
+    10:00:00,12345,1,54321,80,0,0,0x100000,tcp,allow,1234,567,890,10,2024/01/15 10:00:00,0,any,0,1234567890,0x0,192.168.0.0-192.168.255.255,10.0.0.0-10.255.255.255,0,5,5
+- actual_decoder: sophos-fw
+  decoder: sophos-fw
+  description: '[0510-sophos_fw_decoders.xml] Sophos XG firewall allowed'
+  event: device="SFW" date=2024-01-15 time=10:00:00 timezone="UTC" device_name="XG310" device_id=C12345678901 log_id=010101010101 log_type="Firewall" log_component="Firewall Rule" log_subtype="Allowed"
+    status="Allow" priority=Information duration=0 fw_rule_id=1 policy_type=0 user_name="" user_gp="" iap=0 ips_policy_id=0 appfilter_policy_id=0 application="" application_risk=0 application_technology=""
+    application_category="" in_interface="Port1" out_interface="Port2" src_mac=00:11:22:33:44:55 src_ip=192.168.1.1 src_country_code=R1 dst_ip=10.0.0.1 dst_country_code=R1 protocol="TCP" src_port=54321
+    dst_port=80 sent_pkts=5 recv_pkts=3 sent_bytes=567 recv_bytes=890 tran_src_ip="" tran_src_port=0 tran_dst_ip="" tran_dst_port=0 srczonetype="LAN" srczone="LAN" dstzonetype="WAN" dstzone="WAN" dir_disp=""
+    connid="" vconnid="" hb_health=""
+- actual_decoder: ECPServerLog
+  decoder: ECPServerLog
+  description: '[0520-msexchange-log-decoders.xml] MS Exchange ECP server log'
+  event: 2024-01-15,ECP.Request,admin,200,GET,/owa/,CorrelationID
+- actual_decoder: f5-bigip
+  decoder: f5-bigip
+  description: '[0525-f5_bigip_decoders.xml] F5 BIG-IP tmm notice'
+  event: 'Oct 15 10:00:00 bigip notice tmm[1234]: 01010028:5: No such pool member: 10.0.0.50:80'
+- actual_decoder: json
+  decoder: json
+  description: '[0540-gitlab_decoders.xml] GitLab JSON login event'
+  event: '{"severity":"INFO","time":"2024-01-15T10:00:00.000Z","correlation_id":"abc123","meta.user":"admin","meta.caller_id":"user_1","meta.remote_ip":"192.168.1.1","message":"Successful Login"}'
+- actual_decoder: arbor
+  decoder: arbor
+  description: '[0550-arbor_decoders.xml] Arbor DDoS alert'
+  event: 'Oct 15 10:00:00 myhost arbor-networks-aps[1234]: severity=high type=dos_host_detection src=192.168.1.1 direction=incoming'
+- actual_decoder: fireeye-silverfish
+  decoder: fireeye-silverfish
+  description: '[0555-fireeye_decoders.xml] FireEye Silverfish alert'
+  event: 'Oct 15 10:00:00 myhost silverfish[1234]: CEF:0|FireEye|MPS|1.0|MO|malware-object|7|src=192.168.1.1 dst=10.0.0.1'
+- actual_decoder: oracledb-log
+  decoder: oracledb-log
+  description: '[0560-oracledb_decoders.xml] Oracle DB logon denied'
+  event: 'Oct 15 10:00:00 myhost oracledb[1234]: ORA-01017: invalid username/password; logon denied'
+- actual_decoder: aws-eks-authenticator
+  decoder: aws-eks-authenticator
+  description: '[0565-aws-eks-authenticator_decoders.xml] AWS EKS authenticator'
+  event: time="2024-01-15T10:00:00Z" level=info msg="access granted" arn="arn:aws:iam::123456789012:role/EKS-Admin" username="admin" uid="hk:123456" groups=["system:masters"]
+- actual_decoder: json
+  decoder: json
+  description: '[0575-eset-remote_decoders.xml] ESET Remote JSON threat event'
+  event: '{"event_type":"Threat_Event","hostname":"workstation1","source_uuid":"abc123","occured":"15-Oct-2024 10:00:00","severity":"Warning","threat_type":"Trojan","threat_name":"Win32/Test","scanner_id":"Real-time
+    file system protection","object_uri":"file:///C:/Users/admin/test.exe","action_taken":"Cleaned by deleting"}'
+- actual_decoder: kernel
+  decoder: kernel
+  description: '[0580-macos_decoders.xml] macOS sandbox deny'
+  event: 'Oct 15 10:00:00 myhost kernel[0]: Sandbox: bash(1234) deny(1) file-read-data /etc/passwd'
